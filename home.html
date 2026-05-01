@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+        }
+
+        nav {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            height: 8vh;
+            justify-content: space-between;
+            padding: 20px;
+            background-color: #e9f5db;
+
+        }
+
+        nav span {
+            border-radius: 100%;
+            height: 50px;
+            width: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            background-color: #cfe1b9;
+            box-shadow: 1px 1px 3px 2px gray;
+            cursor: pointer;
+            transition-duration: 0.4s;
+            font-weight: 800;
+        }
+
+        nav span:hover {
+            transform: scale(1.08);
+        }
+
+        .main_name {
+            font-weight: 700;
+            font-size: 1.5em;
+        }
+
+        .quote {
+            font-weight: 700;
+        }
+
+        .main_card {
+            width: 100%;
+            height: 90vh;
+            background-color: #cfe1b9;
+            padding: 30px;
+            display: flex;
+            flex-direction: row;
+            gap: 5px;
+        }
+
+        .card_main {
+            background-color: #b5c99a;
+            width: 50%;
+            height: auto;
+            padding: 10px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: hidden;
+        }
+
+        .cards {
+            background-color: #97a97c;
+            width: 100%;
+            height: fit-content;
+            padding: 10px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+            justify-content: space-between;
+        }
+
+        .btns .cmp {
+            background-color: #718355;
+            border: none;
+            padding: 5px 20px 5px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition-duration: 0.4s;
+        }
+
+        .cmp:hover {
+            background-color: #57886c;
+        }
+
+        .tesk_name {
+            text-decoration: line-through;
+        }
+
+        .profile-card {
+            width: 100%;
+            background-color: #81a684;
+            border-radius: 8px;
+            padding: 10px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #username {
+            width: 100%;
+            text-align: center;
+            font-weight: 700;
+            font-size: 2em;
+
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.9em;
+            color: #2f3e46;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 40px;
+            border: none;
+            border-radius: 8px;
+            background-color: #d8f3dc;
+            padding: 0 12px;
+            font-size: 0.95em;
+            font-weight: 600;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            background-color: #b7e4c7;
+            box-shadow: 0 0 0 2px #74c69d;
+        }
+
+        .form-group input[readonly] {
+            background-color: #adb5bd;
+            cursor: not-allowed;
+        }
+
+
+        .save-btn {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, #588157, #3a5a40);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .save-btn:hover {
+            transform: scale(1.01);
+            background: linear-gradient(135deg, #3a5a40, #344e41);
+        }
+
+        .date-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .date-input {
+            padding: 8px 12px;
+            font-weight: 600;
+            border-radius: 10px;
+            border: 1px solid #718355;
+            background-color: #97a97c;
+            color: black;
+            outline: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* Hover effect */
+        .date-input:hover {
+            background-color: #87986a;
+        }
+
+        /* Focus effect */
+        .date-input:focus {
+            border-color: #4f772d;
+            box-shadow: 0 0 5px rgba(79, 119, 45, 0.5);
+        }
+
+        .ld {
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            margin-top: 25px;
+        }
+
+        .logout {
+            width: 50%;
+            padding: 8px;
+            font-weight: 600;
+            border: none;
+            transition-duration: 0.4s;
+            border-radius: 8px;
+            background-color: rgb(69, 69, 69);
+            color: white;
+        }
+
+        .delete {
+            width: 50%;
+            padding: 8px;
+            font-weight: 600;
+            border: none;
+            transition-duration: 0.4s;
+            border-radius: 8px;
+            background-color: rgb(135, 40, 40);
+            color: white;
+        }
+
+        .logout:hover {
+            background-color: black;
+            cursor: pointer;
+        }
+
+        .delete:hover {
+            background-color: rgb(177, 1, 1);
+            cursor: pointer;
+        }
+
+        @media(max-width:677px) {
+            .quote {
+                font-size: x-small;
+            }
+        }
+
+        @media(max-width:499px) {
+            .quote {
+                display: none;
+            }
+        }
+
+        @media(max-width:650px) {
+            .main_card {
+                display: flex;
+                flex-direction: column;
+                overflow-y: scroll;
+            }
+
+            .card_main {
+                width: 100%;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <span id="useFirstLetter"></span>
+        <p class="quote">self-discipline is the foundation of success and true happiness</p>
+        <p class="main_name">Dail Task</p>
+    </nav>
+    <div class="main_card">
+        <!-- left card -->
+        <div class="card_main">
+
+            <span style="display:flex;flex-direction:row;gap:10px;align-items:center;">
+                <p style="font-weight: 600; padding-left:5px;padding-top:10px;text-align: center;padding: 5px;">DAILY
+                    TASK</p>
+                <p style="font-weight: 600; padding-left:5px;padding-top:10px;text-align: center;
+                 padding: 5px; background-color:#97a97c;border-radius: 8px; border: 1px solid #718355;
+                " id="curret_date"></p>
+                <p style="font-weight: 600; padding-left:5px;padding-top:10px;text-align: center;
+                 padding: 5px; background-color:#97a97c;border-radius: 8px; border: 1px solid #718355;
+                " id="curret_time"></p>
+            </span>
+
+            <div class="cards">
+                <span style="display: flex; gap: 5px;">
+                    <p class="tesk_name_1">Learning new Topic</p>
+                    <span style="color: #718355;"> 2 hours</span>
+                </span>
+                <span class="btns">
+                    <button class="cmp cmp1" onclick="TaskFinishOne(this)">complete</button>
+                </span>
+            </div>
+
+            <!-- 2 -->
+
+            <div class="cards">
+                <span style="display: flex; gap: 5px;">
+                    <p class="tesk_name_2">Drawing</p>
+                    <span style="color: #718355;"> 1 hours</span>
+                </span>
+                <span class="btns">
+                    <button class="cmp cmp2" onclick="TaskFinishOne(this)">complete</button>
+                </span>
+            </div>
+
+            <!-- 3 -->
+
+            <div class="cards">
+                <span style="display: flex; gap: 5px;">
+                    <p class="tesk_name_3">Creating New Project</p>
+                    <span style="color: #718355;"> 2 hours</span>
+                </span>
+                <span class="btns">
+                    <button class="cmp cmp3" onclick="TaskFinishOne(this)">complete</button>
+                </span>
+            </div>
+
+            <!-- 4 -->
+
+            <div class="cards">
+                <span style="display: flex; gap: 5px;">
+                    <p class="tesk_name_4">Practice Programming</p>
+                    <span style="color: #718355;"> 2 hours</span>
+                </span>
+                <span class="btns">
+                    <button class="cmp cmp4" onclick="TaskFinishOne(this)">complete</button>
+                </span>
+            </div>
+
+            <!-- 5 -->
+
+            <div class="cards">
+                <span style="display: flex; gap: 5px;">
+                    <p class="tesk_name_5">Solving Luminar Daily Task</p>
+                    <span style="color: #718355;"> 1 hours</span>
+                </span>
+                <span class="btns">
+                    <button class="cmp cmp5" onclick="TaskFinishOne(this)">complete</button>
+                </span>
+            </div>
+
+            <div class="profile-card">
+                <p id="username">Guest</p>
+                <div class="form-group">
+                    <label for="user_mail">User Mail</label>
+                    <input type="text" id="user_mail" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="user_name">Username</label>
+                    <input type="text" id="user_name">
+                </div>
+
+                <div class="form-group">
+                    <label for="user_pass">Password</label>
+                    <input type="text" id="user_pass">
+                </div>
+
+                <button class="save-btn" onclick="save()">Save Changes</button>
+
+                <div class="ld">
+                    <button onclick="Logout()" class="logout">Logout</button>
+                    <button onclick="Delete()" class="delete">Delete Account</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- right-side -->
+        <div class="card_main">
+            <span style="display:flex;flex-direction:row;gap:10px;align-items:center;">
+                <p style="font-weight: 600; padding-left:5px;padding-top:10px;text-align: center;padding: 5px;">DAILY
+                    TASK</p>
+                <p class="date-box">
+                    <input type="date" id="search_date" class="date-input">
+                </p>
+                <p style="font-weight: 600; padding-left:5px;padding-top:10px;text-align: center;
+                 padding: 5px; background-color:#97a97c;border-radius: 8px; border: 1px solid #718355;
+                ">TASK HISTORY</p>
+            </span>
+
+            <!-- fiter 1 -->
+            <div class="cards">
+                <p class="history_1">Plese select a date</p>
+                <span class="hour"> 2 hours</span>
+            </div>
+            <!-- fiter 2 -->
+            <div class="cards">
+                <p class="history_2">Plese select a date</p>
+                <span class="hour"> 1 hours</span>
+            </div>
+            <!-- fiter 3 -->
+            <div class="cards">
+                <p class="history_3">Plese select a date</p>
+                <span class="hour"> 2 hours</span>
+            </div>
+            <!-- fiter 4 -->
+            <div class="cards">
+                <p class="history_4">Plese select a date</p>
+                <span class="hour"> 2 hours</span>
+            </div>
+            <!-- fiter 5 -->
+            <div class="cards">
+                <p class="history_5">Plese select a date</p>
+                <span class="hour"> 1 hours</span>
+            </div>
+        </div>
+
+    </div>
+    <script>
+
+        const Delete = () => {
+            localStorage.clear()
+            location.reload()
+            
+        }
+
+        const Logout = () => {
+            localStorage.removeItem('autherized_user');
+            location.reload()
+        }
+
+        //authentication checking
+        const name = document.getElementById('useFirstLetter');
+        const authenticate = JSON.parse(localStorage.getItem('autherized_user'));
+        if (!authenticate) {
+            window.location.replace('./login.html')
+        } else {
+            const user_data = JSON.parse(localStorage.getItem('user_datas'));
+            name.textContent = user_data[authenticate.mail].username[0];
+        }
+
+        //profile card datas
+        const user_data = JSON.parse(localStorage.getItem('user_datas'));
+        document.getElementById('username').textContent = user_data[authenticate.mail].username.toUpperCase();
+        document.getElementById('user_name').value = user_data[authenticate.mail].username;
+        document.getElementById('user_pass').value = user_data[authenticate.mail].password;
+        document.getElementById('user_mail').value = authenticate.mail;
+
+        const save = () => {
+            const user_name = document.getElementById('user_name').value;
+            const user_pass = document.getElementById('user_pass').value;
+            const user_mail = document.getElementById('user_mail').value;
+            const user_datas = JSON.parse(localStorage.getItem("user_datas")) || {};
+            user_datas[user_mail] = {
+                ...user_datas[user_mail],
+                username: user_name,
+                password: user_pass
+            }
+
+            localStorage.setItem("user_datas", JSON.stringify(user_datas))
+
+        }
+
+        //day month date year fetching
+        const date = document.getElementById('curret_date');
+        const curret_date = new Date();
+        const month_array = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+        const day_array = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+        const day = day_array[curret_date.getDay()];
+        const month = month_array[curret_date.getMonth()];
+        const date_n = curret_date.getDate();
+        const year = curret_date.getFullYear();
+        const print_date = day + ' - ' + month + ' - ' + date_n + ' - ' + year;
+        date.textContent = print_date;
+
+        // time fetching
+        const clock = () => {
+            const curret_date = new Date();
+            const time = document.getElementById('curret_time');
+            const second = curret_date.getSeconds()
+            const hour = curret_date.getHours()
+            const min = curret_date.getMinutes()
+            const curret_time = second + ' : ' + hour + ' : ' + min;
+            time.textContent = curret_time;
+            setTimeout(() => {
+                clock()
+            }, 1000)
+
+        }
+        clock()
+
+        const TaskFinishOne = (topic) => {
+            location.reload();
+            const taskOne = topic.parentElement.parentElement.querySelector('p').textContent;
+            const id = JSON.parse(localStorage.getItem('autherized_user'))
+            const task = JSON.parse(localStorage.getItem("tasks")) || {};
+            if (!task[id.mail]) {
+                task[id.mail] = []
+            }
+            task[id.mail].push({
+                taskName: taskOne,
+                taskDate: new Date().toLocaleDateString()
+            })
+            localStorage.setItem("tasks", JSON.stringify(task))
+        }
+
+        // button color changing 
+
+        const id = JSON.parse(localStorage.getItem('autherized_user'));
+
+        const finishedTask = JSON.parse(localStorage.getItem('tasks'));
+
+        const ts1 = document.querySelector('.tesk_name_1');
+        const ts2 = document.querySelector('.tesk_name_2');
+        const ts3 = document.querySelector('.tesk_name_3');
+        const ts4 = document.querySelector('.tesk_name_4');
+        const ts5 = document.querySelector('.tesk_name_5');
+
+        const b1 = document.querySelector('.cmp1');
+        const b2 = document.querySelector('.cmp2');
+        const b3 = document.querySelector('.cmp3');
+        const b4 = document.querySelector('.cmp4');
+        const b5 = document.querySelector('.cmp5');
+
+        let task_name = [];
+        let task_date = [];
+
+        finishedTask[id.mail].forEach(task => {
+            task_name.push(task.taskName);
+            task_date.push(task.taskDate);
+        });
+
+        const today = new Date().toLocaleDateString();
+
+        if (task_name.includes(ts1.textContent) && task_date.includes(today)) {
+
+            b1.textContent = 'completed';
+            b1.style.backgroundColor = ' #57886c'
+            ts1.style.textDecoration = 'line-through'
+
+        }
+
+        if (task_name.includes(ts2.textContent) && task_date.includes(today)) {
+
+            b2.textContent = 'completed';
+            b2.style.backgroundColor = ' #57886c'
+            ts2.style.textDecoration = 'line-through'
+
+        }
+
+        if (task_name.includes(ts3.textContent) && task_date.includes(today)) {
+
+            b3.textContent = 'completed';
+            b3.style.backgroundColor = ' #57886c'
+            ts3.style.textDecoration = 'line-through'
+
+        }
+
+        if (task_name.includes(ts4.textContent) && task_date.includes(today)) {
+
+            b4.textContent = 'completed';
+            b4.style.backgroundColor = ' #57886c'
+            ts4.style.textDecoration = 'line-through'
+
+        }
+
+        if (task_name.includes(ts5.textContent) && task_date.includes(today)) {
+
+            b5.textContent = 'completed';
+            b5.style.backgroundColor = ' #57886c'
+            ts5.style.textDecoration = 'line-through'
+
+        }
+
+        //fitering section
+
+        const history_1 = document.querySelector('.history_1');
+        const history_2 = document.querySelector('.history_2');
+        const history_3 = document.querySelector('.history_3');
+        const history_4 = document.querySelector('.history_4');
+        const history_5 = document.querySelector('.history_5');
+
+
+        const searchInput = document.getElementById('search_date');
+
+        const taskDates = [];
+
+        searchInput.addEventListener('change', () => {
+
+            const filter_date = searchInput.value;
+
+            const non_zero_coversion = new Date(filter_date).toLocaleDateString();
+
+            const date_filter = JSON.parse(localStorage.getItem('tasks'))
+            date_filter[id.mail].forEach(dates => {
+                taskDates.push(dates.taskDate)
+            })
+            if (taskDates[0].includes(non_zero_coversion)) {
+                history_1.textContent = task_name[0];
+                history_2.textContent = task_name[1];
+                history_3.textContent = task_name[2];
+                history_4.textContent = task_name[3];
+                history_5.textContent = task_name[4];
+            } else {
+                history_1.textContent = "no task completed on the date : " + filter_date;
+                history_2.textContent = "no task completed on the date : " + filter_date;
+                history_3.textContent = "no task completed on the date : " + filter_date;
+                history_4.textContent = "no task completed on the date : " + filter_date;
+                history_5.textContent = "no task completed on the date : " + filter_date;
+            }
+
+        });
+
+    </script>
+</body>
+
+</html>

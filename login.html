@@ -3,188 +3,308 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Login • Daily TaskFlow</title>
 </head>
 <style>
-    body {
-        margin: 0px;
-        padding: 0px;
+    * {
+        margin: 0;
+        padding: 0;
         box-sizing: border-box;
-        width: 100%;
-        height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        font-family: system-ui, 'Segoe UI', 'Inter', -apple-system, sans-serif;
     }
 
-    .main {
-        padding: 15px;
+    body {
+        width: 100%;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #e9f5db 0%, #cfe1b9 100%);
         display: flex;
-        flex-direction: column;
-        gap: 8px;
-        box-shadow: 2px 1px 5px 2px rgba(128, 128, 128, 0.291);
-        height: 300px;
-        width: 350px;
-        border-radius: 8px;
         align-items: center;
         justify-content: center;
+        padding: 20px;
         position: relative;
     }
 
+    /* animated background subtle overlay */
+    body::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 20% 40%, rgba(165, 190, 125, 0.15) 0%, transparent 60%);
+        pointer-events: none;
+    }
+
+    .main {
+        background: rgba(255, 255, 248, 0.96);
+        backdrop-filter: blur(2px);
+        padding: 40px 28px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 2px 6px rgba(0, 0, 0, 0.05);
+        width: 400px;
+        max-width: 92%;
+        border-radius: 48px;
+        align-items: center;
+        position: relative;
+        transition: transform 0.25s ease;
+        border: 1px solid rgba(185, 210, 140, 0.6);
+    }
+
+    .main:hover {
+        transform: translateY(-3px);
+    }
+
     input {
-        width: 90%;
-        height: 15%;
-        padding-left: 8px;
-        border: 0px;
-        border-bottom: 2px solid gray;
+        width: 100%;
+        height: 52px;
+        padding: 0 20px;
+        border: 1.5px solid #dde8cd;
+        border-radius: 44px;
         outline: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        background: white;
+        transition: all 0.2s;
+        color: #1e3520;
+    }
+
+    input:focus {
+        border-color: #8bb56a;
+        box-shadow: 0 0 0 3px rgba(128, 172, 78, 0.2);
+    }
+
+    input::placeholder {
+        color: #a5bc8a;
+        font-weight: 400;
     }
 
     .heading {
-        font-family: sans-serif;
-        font-size: 2em;
-        position: absolute;
-        top: 5px;
-        font-weight: 600;
+        font-family: system-ui, sans-serif;
+        font-size: 2.1rem;
+        font-weight: 800;
+        background: linear-gradient(125deg, #3f612d, #7aa353);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        letter-spacing: -0.5px;
+        margin-bottom: 8px;
     }
 
     .register {
-        font-family: sans-serif;
-        position: absolute;
-        bottom: 20px;
-        left: 25px;
+        font-family: system-ui, sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #5b7c42;
         text-decoration: none;
-        color: blue;
+        transition: 0.2s;
         cursor: pointer;
-        transition-duration: 0.4s;
+        background: #eff5e7;
+        padding: 8px 18px;
+        border-radius: 60px;
+        margin-top: 8px;
     }
 
     .register:hover {
-        color: gray;
+        background: #e2efd1;
+        color: #2c5820;
+        transform: scale(0.98);
     }
 
     .btn {
-        margin-top: 8px;
-        width: 94%;
-        padding: 10px;
+        width: 100%;
+        padding: 12px;
         outline: none;
         border: none;
         cursor: pointer;
-        background-color: black;
+        background: linear-gradient(105deg, #5f8741, #446a2e);
         color: white;
-        font-size: 1em;
-        font-weight: 500;
-        transition-duration: 0.4s;
+        font-size: 1rem;
+        font-weight: 700;
+        border-radius: 60px;
+        transition: all 0.25s;
+        letter-spacing: 0.3px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        margin-top: 6px;
     }
 
     .btn:hover {
-        background-color: rgba(128, 128, 128, 0.093);
-        color: black;
+        background: linear-gradient(105deg, #4d7034, #355424);
+        transform: scale(0.98);
+        box-shadow: 0 6px 12px rgba(68, 108, 40, 0.2);
     }
 
     .toast {
-        position: absolute;
-        top: 30px;
-        left: 50px;
-        padding: 0px 50px 0px 50px;
-        box-shadow: 2px 1px 5px 2px rgba(128, 128, 128, 0.291);
-        border: 0px;
-        border-bottom: 3px rgb(234, 47, 14) solid;
-        border-radius: 2px;
+        position: fixed;
+        top: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: white;
+        padding: 14px 32px 14px 28px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        border-left: 5px solid #e35f3e;
+        border-radius: 60px;
         font-family: sans-serif;
-        color: red;
-        overflow: hidden;
+        color: #b13e1e;
+        font-weight: 600;
         display: none;
-        flex-direction: row;
-        gap: 5px;
+        align-items: center;
+        gap: 14px;
+        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 245, 0.98);
+        z-index: 1000;
+        font-size: 0.9rem;
+        max-width: 90%;
+        box-sizing: border-box;
+        letter-spacing: -0.2px;
     }
 
     .close {
-        display: none;
-        position: absolute;
-        right: 3px;
-        top: 3px;
-        box-shadow: 2px 1px 5px 2px rgba(128, 128, 128, 0.291);
-        border-radius: 100%;
-        height: 20px;
-        width: 20px;
-        display: flex;
+        position: static;
+        background: #f0e2dc;
+        border-radius: 40px;
+        height: 26px;
+        width: 26px;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        transition-duration: 0.4s;
+        transition: 0.2s;
+        font-weight: 800;
+        font-size: 1rem;
+        color: #9b4a2e;
+        margin-left: 6px;
     }
 
     .close:hover {
-        transform: scale(1.08);
+        background: #e6cbc1;
+        transform: scale(1.05);
+    }
+
+    /* small icon inside heading */
+    .heading span {
+        font-size: 1.8rem;
+        display: inline-block;
+        margin-right: 6px;
+    }
+
+    /* responsive */
+    @media (max-width: 480px) {
+        .main {
+            padding: 32px 20px;
+        }
+        .heading {
+            font-size: 1.8rem;
+        }
+        .btn {
+            padding: 11px;
+        }
+        .toast {
+            top: 20px;
+            padding: 10px 22px;
+            font-size: 0.8rem;
+        }
+    }
+
+    /* footer micro note */
+    .deco-note {
+        position: fixed;
+        bottom: 18px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 0.7rem;
+        color: #5f7350;
+        font-weight: 500;
+        background: rgba(235, 245, 215, 0.7);
+        width: fit-content;
+        margin: 0 auto;
+        padding: 5px 16px;
+        border-radius: 60px;
+        backdrop-filter: blur(4px);
+        pointer-events: none;
     }
 </style>
 
 <body>
     <div class="main">
-        <p class="heading">Login!</p>
-        <input type="email" name="" id="email" placeholder="email">
-        <input type="password" name="" id="pass" placeholder="password">
-        <button class="btn" onclick="Login()">Login</button>
-        <a href="reg.html" class="register">i don't have an account</a>
+        <p class="heading"><span>📋</span> Daily TaskFlow</p>
+        <input type="email" id="email" placeholder="Email address" autocomplete="email">
+        <input type="password" id="pass" placeholder="Password" autocomplete="current-password">
+        <button class="btn" onclick="Login()">➜  Login</button>
+        <a href="reg.html" class="register" id="registerLink">✨ Create new account</a>
     </div>
     <div class="toast" id="toast">
-        <p id="toast_msg">  </p>
-        <span class="close">x</span>
+        <p id="toast_msg"></p>
+        <span class="close" id="toastCloseBtn">✕</span>
     </div>
+    <div class="deco-note">⚡ self-discipline fuels success</div>
+
     <script>
-
+       
         const Login = () => {
-
-            setTimeout(() => {
-                toast.style.display = 'none'
-            }, 2000);
-
+          
             const toast = document.getElementById('toast');
             const toast_msg = document.getElementById('toast_msg');
 
-            const email_check = '@gamail.com';
-
+            
+            const email_check = '@gamail.com';   
             const user_email = document.getElementById('email').value;
             const password = document.getElementById('pass').value;
-
 
             if (user_email == "" || password == "") {
                 toast.style.display = 'flex';
                 toast_msg.textContent = 'empty email or password';
-                return
+                // Auto-hide after 2 sec 
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 2000);
+                return;
             }
 
-
+           
             const user_data = JSON.parse(localStorage.getItem('user_datas'));
 
+            // Check if user exists
             if (!user_data[user_email]) {
                 toast.style.display = 'flex';
-                toast_msg.textContent='User not exists';
-                return
+                toast_msg.textContent = 'User not exists';
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 2000);
+                return;
             }
 
-            if(user_data[user_email].password != password){
-                toast.style.display='flex';
-                toast_msg.textContent='Invalid Password';
-            } else {
-                const autherized_user = {
-                    mail:user_email
-                }
-                localStorage.setItem("autherized_user",JSON.stringify(autherized_user));
-                window.location.replace('./home.html')
-            }
+            // Validate password
+            if (user_data[user_email].password != password) {
+                toast.style.display = 'flex';
+                toast_msg.textContent = 'Invalid Password';
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 2000);
+                return;
+            } 
+            
+            
+            const autherized_user = {
+                mail: user_email
+            };
+            localStorage.setItem("autherized_user", JSON.stringify(autherized_user));
+            window.location.replace('./home.html');
+        };
 
+        
+        const toastCloseBtn = document.getElementById('toastCloseBtn');
+        const toastElement = document.getElementById('toast');
+
+        if (toastCloseBtn) {
+            toastCloseBtn.addEventListener('click', () => {
+                toastElement.style.display = 'none';
+            });
         }
 
-        const toast_close = document.querySelector('.close');
-        toast_close.addEventListener('click', () => {
-            toast.style.display = 'none'
-        })
-
     </script>
-
 </body>
 
 </html>
